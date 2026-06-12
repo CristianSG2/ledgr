@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: ledgr-backend
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ledgr
+    username: ledgr
+    password: ledgr
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+
+server:
+  port: 8080
+
+ledgr:
+  jwt:
+    # Override in production via LEDGR_JWT_SECRET (must be at least 256 bits, base64-encoded)
+    secret: ${LEDGR_JWT_SECRET:c2VjcmV0LWtleS1mb3ItbGVkZ3ItZGV2ZWxvcG1lbnQtb25seS1jaGFuZ2UtbWUtaW4tcHJvZA==}
+    expiration-ms: 86400000
+
+cors:
+  allowed-origins: http://localhost:5173
