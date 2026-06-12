@@ -13,6 +13,7 @@ node_modules/
 dist/
 coverage/
 *.local
+*.tsbuildinfo
 
 # --- IDE / OS ---
 .idea/
