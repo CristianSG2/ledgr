@@ -8,7 +8,7 @@ import {
   IconStatistics,
   IconTransactions,
 } from './icons';
-import { LogoFull } from './Logo';
+import { LogoFull, LogoMark } from './Logo';
 
 const navItems = [
   { to: '/', label: 'Dashboard', icon: <IconDashboard /> },
@@ -19,11 +19,17 @@ const navItems = [
   { to: '/categories', label: 'Categorías', icon: <IconCategories /> },
 ];
 
-export default function Sidebar() {
+interface SidebarProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+export default function Sidebar({ open, onClose }: SidebarProps) {
   return (
-    <aside className="sidebar">
+    <aside className={`sidebar${open ? ' sidebar-open' : ''}`}>
       <div className="sidebar-logo">
-        <LogoFull />
+        <span className="sidebar-logo-full"><LogoFull /></span>
+        <span className="sidebar-logo-mark"><LogoMark /></span>
       </div>
       <nav>
         {navItems.map((item) => (
@@ -32,18 +38,20 @@ export default function Sidebar() {
             to={item.to}
             end={item.to === '/'}
             className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={onClose}
           >
             <span aria-hidden>{item.icon}</span>
-            {item.label}
+            <span className="nav-label">{item.label}</span>
           </NavLink>
         ))}
         <div className="nav-bottom">
           <NavLink
             to="/settings"
             className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
+            onClick={onClose}
           >
             <span aria-hidden><IconSettings /></span>
-            Ajustes
+            <span className="nav-label">Ajustes</span>
           </NavLink>
         </div>
       </nav>

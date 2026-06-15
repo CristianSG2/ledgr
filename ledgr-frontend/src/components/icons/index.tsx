@@ -263,3 +263,13 @@ export function IconPlusCircle({ size = 20, ...props }: IconProps) {
     </svg>
   );
 }
+
+export function IconMenu({ size = 20, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <line x1="3" y1="6" x2="21" y2="6" />
+      <line x1="3" y1="12" x2="21" y2="12" />
+      <line x1="3" y1="18" x2="21" y2="18" />
+    </svg>
+  );
+}

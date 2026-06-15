@@ -147,6 +147,7 @@ export default function RecurringPage() {
         <p className="empty-state">No tienes movimientos fijos</p>
       ) : (
         <div className="card" style={{ padding: '0.5rem 0.75rem' }}>
+          <div className="table-scroll">
           <table className="table">
             <thead>
               <tr>
@@ -202,6 +203,7 @@ export default function RecurringPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 

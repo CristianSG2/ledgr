@@ -136,12 +136,13 @@ export default function TransactionsPage() {
         <p className="empty-state">No hay transacciones con estos filtros</p>
       ) : (
         <div className="card" style={{ padding: '0.5rem 0.75rem' }}>
+          <div className="table-scroll">
           <table className="table">
             <thead>
               <tr>
                 <th>Fecha</th>
                 <th>Categoría</th>
-                <th>Descripción</th>
+                <th className="col-description">Descripción</th>
                 <th style={{ textAlign: 'right' }}>Importe</th>
                 <th />
               </tr>
@@ -156,7 +157,7 @@ export default function TransactionsPage() {
                       {tx.categoryName}
                     </span>
                   </td>
-                  <td>{tx.description || '—'}</td>
+                  <td className="col-description">{tx.description || '—'}</td>
                   <td style={{ textAlign: 'right' }}>
                     <span className={`amount ${tx.type === 'INCOME' ? 'income' : 'expense'}`}>
                       {tx.type === 'INCOME' ? '+' : '−'}
@@ -187,6 +188,7 @@ export default function TransactionsPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       )}
 
