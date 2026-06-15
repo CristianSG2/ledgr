@@ -1,18 +1,30 @@
 import { NavLink } from 'react-router-dom';
+import {
+  IconBudgets,
+  IconCategories,
+  IconDashboard,
+  IconRecurring,
+  IconSettings,
+  IconStatistics,
+  IconTransactions,
+} from './icons';
+import { LogoFull } from './Logo';
 
 const navItems = [
-  { to: '/', label: 'Dashboard', icon: '📊' },
-  { to: '/transactions', label: 'Transacciones', icon: '💸' },
-  { to: '/budgets', label: 'Presupuestos', icon: '🎯' },
-  { to: '/statistics', label: 'Estadísticas', icon: '📈' },
-  { to: '/recurring', label: 'Fijos', icon: '🔁' },
-  { to: '/categories', label: 'Categorías', icon: '🏷️' },
+  { to: '/', label: 'Dashboard', icon: <IconDashboard /> },
+  { to: '/transactions', label: 'Transacciones', icon: <IconTransactions /> },
+  { to: '/budgets', label: 'Presupuestos', icon: <IconBudgets /> },
+  { to: '/statistics', label: 'Estadísticas', icon: <IconStatistics /> },
+  { to: '/recurring', label: 'Fijos', icon: <IconRecurring /> },
+  { to: '/categories', label: 'Categorías', icon: <IconCategories /> },
 ];
 
 export default function Sidebar() {
   return (
     <aside className="sidebar">
-      <div className="sidebar-logo">Ledgr</div>
+      <div className="sidebar-logo">
+        <LogoFull />
+      </div>
       <nav>
         {navItems.map((item) => (
           <NavLink
@@ -30,7 +42,7 @@ export default function Sidebar() {
             to="/settings"
             className={({ isActive }) => `nav-link${isActive ? ' active' : ''}`}
           >
-            <span aria-hidden>⚙️</span>
+            <span aria-hidden><IconSettings /></span>
             Ajustes
           </NavLink>
         </div>

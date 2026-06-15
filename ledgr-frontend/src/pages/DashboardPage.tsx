@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { errorMessage } from '../api/client';
 import { getDashboard } from '../api/dashboard';
+import CategoryIcon from '../components/CategoryIcon';
 import ErrorBanner from '../components/ErrorBanner';
 import MetricCard from '../components/MetricCard';
 import Spinner from '../components/Spinner';
@@ -21,7 +22,7 @@ function BudgetProgressRow({ spend }: { spend: CategorySpend }) {
     <div style={{ marginBottom: '0.9rem' }}>
       <div className="budget-card-header">
         <span className="budget-card-title">
-          <span aria-hidden>{spend.categoryIcon}</span>
+          <CategoryIcon icon={spend.categoryIcon} size={16} />
           {spend.categoryName}
         </span>
         <span className={`badge ${status}`}>{percentage.toFixed(0)}%</span>
@@ -93,8 +94,8 @@ export default function DashboardPage() {
               {data.recentTransactions.map((tx) => (
                 <li key={tx.id}>
                   <span className="tx-meta">
-                    <span className="tx-icon" aria-hidden>
-                      {tx.categoryIcon}
+                    <span className="tx-icon">
+                      <CategoryIcon icon={tx.categoryIcon} size={16} />
                     </span>
                     <span>
                       <span className="tx-title">{tx.description || tx.categoryName}</span>

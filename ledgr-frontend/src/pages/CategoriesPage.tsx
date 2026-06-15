@@ -1,13 +1,16 @@
 import { useState, type FormEvent } from 'react';
 import { createCategory, deleteCategory, updateCategory } from '../api/categories';
 import { errorMessage } from '../api/client';
+import CategoryIcon, { AVAILABLE_ICONS } from '../components/CategoryIcon';
 import ErrorBanner from '../components/ErrorBanner';
+import { IconTrash } from '../components/icons';
 import Modal from '../components/Modal';
 import Spinner from '../components/Spinner';
 import { useCategories } from '../hooks/useCategories';
 import type { Category, TransactionType } from '../types';
 
 const DEFAULT_COLOR = '#6ee7b7';
+const DEFAULT_ICON = 'circle';
 
 export default function CategoriesPage() {
   const { categories, loading, error, reload } = useCategories();
@@ -16,7 +19,7 @@ export default function CategoriesPage() {
   const [showForm, setShowForm] = useState(false);
   const [editing, setEditing] = useState<Category | null>(null);
   const [formName, setFormName] = useState('');
-  const [formIcon, setFormIcon] = useState('🏷️');
+  const [formIcon, setFormIcon] = useState(DEFAULT_ICON);
   const [formColor, setFormColor] = useState(DEFAULT_COLOR);
   const [formType, setFormType] = useState<TransactionType>('EXPENSE');
   const [formError, setFormError] = useState<string | null>(null);
@@ -28,7 +31,7 @@ export default function CategoriesPage() {
   const openCreate = () => {
     setEditing(null);
     setFormName('');
-    setFormIcon('🏷️');
+    setFormIcon(DEFAULT_ICON);
     setFormColor(DEFAULT_COLOR);
     setFormType('EXPENSE');
     setFormError(null);
@@ -38,7 +41,7 @@ export default function CategoriesPage() {
   const openEdit = (category: Category) => {
     setEditing(category);
     setFormName(category.name);
-    setFormIcon(category.icon);
+    setFormIcon(AVAILABLE_ICONS.includes(category.icon) ? category.icon : DEFAULT_ICON);
     setFormColor(category.color);
     setFormType(category.type);
     setFormError(null);
@@ -54,7 +57,7 @@ export default function CategoriesPage() {
     setSubmitting(true);
     setFormError(null);
     try {
-      const input = { name: formName.trim(), icon: formIcon || '🏷️', color: formColor, type: formType };
+      const input = { name: formName.trim(), icon: formIcon, color: formColor, type: formType };
       if (editing) {
         await updateCategory(editing.id, input);
       } else {
@@ -104,8 +107,8 @@ export default function CategoriesPage() {
                 {customCategories.map((category) => (
                   <li key={category.id}>
                     <span className="tx-meta">
-                      <span className="tx-icon" aria-hidden>
-                        {category.icon}
+                      <span className="tx-icon">
+                        <CategoryIcon icon={category.icon} size={16} />
                       </span>
                       <span>
                         <span className="tx-title">{category.name}</span>
@@ -130,7 +133,7 @@ export default function CategoriesPage() {
                         onClick={() => handleDelete(category)}
                         aria-label={`Eliminar ${category.name}`}
                       >
-                        🗑
+                        <IconTrash />
                       </button>
                     </span>
                   </li>
@@ -146,8 +149,8 @@ export default function CategoriesPage() {
               {systemCategories.map((category) => (
                 <li key={category.id}>
                   <span className="tx-meta">
-                    <span className="tx-icon" aria-hidden>
-                      {category.icon}
+                    <span className="tx-icon">
+                      <CategoryIcon icon={category.icon} size={16} />
                     </span>
                     <span className="tx-title">{category.name}</span>
                   </span>
@@ -173,15 +176,23 @@ export default function CategoriesPage() {
                   onChange={(event) => setFormName(event.target.value)}
                 />
               </div>
-              <div className="form-field">
-                <label htmlFor="cat-icon">Icono (emoji)</label>
-                <input
-                  id="cat-icon"
-                  type="text"
-                  value={formIcon}
-                  maxLength={4}
-                  onChange={(event) => setFormIcon(event.target.value)}
-                />
+              <div className="form-field" style={{ gridColumn: '1 / -1' }}>
+                <label>Icono</label>
+                <div className="icon-picker">
+                  {AVAILABLE_ICONS.map((id) => (
+                    <button
+                      key={id}
+                      type="button"
+                      className={`icon-picker-btn${formIcon === id ? ' selected' : ''}`}
+                      onClick={() => setFormIcon(id)}
+                      title={id}
+                      aria-label={id}
+                      aria-pressed={formIcon === id}
+                    >
+                      <CategoryIcon icon={id} size={16} />
+                    </button>
+                  ))}
+                </div>
               </div>
               <div className="form-field">
                 <label htmlFor="cat-color">Color</label>

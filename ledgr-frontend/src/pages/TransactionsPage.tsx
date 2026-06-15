@@ -6,7 +6,9 @@ import {
   getTransactions,
   updateTransaction,
 } from '../api/transactions';
+import CategoryIcon from '../components/CategoryIcon';
 import ErrorBanner from '../components/ErrorBanner';
+import { IconTrash } from '../components/icons';
 import Modal from '../components/Modal';
 import MonthPicker from '../components/MonthPicker';
 import Spinner from '../components/Spinner';
@@ -110,7 +112,7 @@ export default function TransactionsPage() {
               <option value="">Todas las categorías</option>
               {categories.map((category) => (
                 <option key={category.id} value={category.id}>
-                  {category.icon} {category.name}
+                  {category.name}
                 </option>
               ))}
             </select>
@@ -149,7 +151,10 @@ export default function TransactionsPage() {
                 <tr key={tx.id}>
                   <td className="muted">{formatDate(tx.date)}</td>
                   <td>
-                    {tx.categoryIcon} {tx.categoryName}
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <CategoryIcon icon={tx.categoryIcon} size={14} />
+                      {tx.categoryName}
+                    </span>
                   </td>
                   <td>{tx.description || '—'}</td>
                   <td style={{ textAlign: 'right' }}>
@@ -175,7 +180,7 @@ export default function TransactionsPage() {
                       onClick={() => handleDelete(tx)}
                       aria-label={`Eliminar ${tx.description || tx.categoryName}`}
                     >
-                      🗑
+                      <IconTrash />
                     </button>
                   </td>
                 </tr>

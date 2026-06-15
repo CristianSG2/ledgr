@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { errorMessage } from '../api/client';
 import ErrorBanner from '../components/ErrorBanner';
+import { LogoFull } from '../components/Logo';
 import { useAuth } from '../hooks/useAuth';
 
 export default function RegisterPage() {
@@ -34,7 +35,9 @@ export default function RegisterPage() {
   return (
     <div className="auth-page">
       <form className="card auth-card" onSubmit={handleSubmit}>
-        <div className="auth-logo">Ledgr</div>
+        <div className="auth-logo" style={{ justifyContent: 'center' }}>
+          <LogoFull size={32} />
+        </div>
         <h1 style={{ textAlign: 'center', fontSize: '1.1rem' }}>Crea tu cuenta</h1>
         {error && <ErrorBanner message={error} />}
         <div className="form-field">

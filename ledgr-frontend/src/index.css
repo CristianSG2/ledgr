@@ -418,9 +418,8 @@ input:focus, select:focus, textarea:focus {
 }
 
 .auth-logo {
-  text-align: center;
-  font-size: 1.8rem;
-  font-weight: 700;
+  display: flex;
+  justify-content: center;
   color: var(--accent);
 }
 
@@ -483,6 +482,37 @@ input:focus, select:focus, textarea:focus {
 
 .chart-card {
   min-height: 320px;
+}
+
+.icon-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.icon-picker-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--input-bg);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.icon-picker-btn:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.icon-picker-btn.selected {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
 }
 
 .month-picker {

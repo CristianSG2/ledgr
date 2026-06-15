@@ -1,5 +1,6 @@
 import type { Budget } from '../types';
 import { formatMoney } from '../utils/format';
+import CategoryIcon from './CategoryIcon';
 
 export type BudgetStatus = 'ok' | 'warning' | 'danger';
 
@@ -23,7 +24,7 @@ export default function BudgetCard({ budget, onEdit, onDelete }: BudgetCardProps
     <div className="card budget-card" data-testid="budget-card">
       <div className="budget-card-header">
         <span className="budget-card-title">
-          <span aria-hidden>{budget.categoryIcon}</span>
+          <CategoryIcon icon={budget.categoryIcon} size={16} />
           {budget.categoryName}
         </span>
         <span className={`badge ${status}`}>{budget.percentage.toFixed(0)}%</span>

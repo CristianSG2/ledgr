@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState, type FormEvent } from 'react';
 import { errorMessage } from '../api/client';
 import { createRecurring, deleteRecurring, getRecurring, updateRecurring } from '../api/recurring';
+import CategoryIcon from '../components/CategoryIcon';
 import ErrorBanner from '../components/ErrorBanner';
+import { IconTrash } from '../components/icons';
 import Modal from '../components/Modal';
 import Spinner from '../components/Spinner';
 import { useCategories } from '../hooks/useCategories';
@@ -160,7 +162,10 @@ export default function RecurringPage() {
               {items.map((item) => (
                 <tr key={item.id} style={{ opacity: item.active ? 1 : 0.55 }}>
                   <td>
-                    {item.categoryIcon} {item.categoryName}
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                      <CategoryIcon icon={item.categoryIcon} size={14} />
+                      {item.categoryName}
+                    </span>
                   </td>
                   <td>{item.description || '—'}</td>
                   <td className="muted">día {item.dayOfMonth}</td>
@@ -190,7 +195,7 @@ export default function RecurringPage() {
                       onClick={() => handleDelete(item)}
                       aria-label={`Eliminar ${item.description || item.categoryName}`}
                     >
-                      🗑
+                      <IconTrash />
                     </button>
                   </td>
                 </tr>
@@ -229,7 +234,7 @@ export default function RecurringPage() {
                   <option value="">Selecciona…</option>
                   {typeCategories.map((category) => (
                     <option key={category.id} value={category.id}>
-                      {category.icon} {category.name}
+                      {category.name}
                     </option>
                   ))}
                 </select>

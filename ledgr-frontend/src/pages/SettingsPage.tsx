@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { IconMoon, IconSun } from '../components/icons';
 import { useAuth } from '../hooks/useAuth';
 import { useTheme } from '../hooks/useTheme';
 
@@ -38,8 +39,8 @@ export default function SettingsPage() {
           <span>
             Tema actual: <strong>{theme === 'dark' ? 'Oscuro' : 'Claro'}</strong>
           </span>
-          <button type="button" className="btn" onClick={toggleTheme}>
-            {theme === 'dark' ? '☀️ Cambiar a claro' : '🌙 Cambiar a oscuro'}
+          <button type="button" className="btn" onClick={toggleTheme} style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            {theme === 'dark' ? <><IconSun /> Cambiar a claro</> : <><IconMoon /> Cambiar a oscuro</>}
           </button>
         </div>
       </div>

@@ -97,7 +97,7 @@ export default function TransactionForm({
             <option value="">Selecciona…</option>
             {typeCategories.map((category) => (
               <option key={category.id} value={category.id}>
-                {category.icon} {category.name}
+                {category.name}
               </option>
             ))}
           </select>

@@ -145,7 +145,7 @@ export default function BudgetsPage() {
                   <option value="">Selecciona…</option>
                   {expenseCategories.map((category) => (
                     <option key={category.id} value={category.id}>
-                      {category.icon} {category.name}
+                      {category.name}
                     </option>
                   ))}
                 </select>
