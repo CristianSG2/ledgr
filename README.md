@@ -107,3 +107,33 @@ Active recurring transactions are materialized as regular transactions for the c
 | `LEDGR_JWT_SECRET` | dev-only key | Base64-encoded HMAC secret (≥ 256 bits). Override in production. |
 
 Database connection defaults live in `ledgr-backend/src/main/resources/application.yml` and match `docker-compose.yml`.
+
+## Production configuration
+
+Schema migrations are managed by **Flyway**. Migration scripts live in `ledgr-backend/src/main/resources/db/migration/` and are applied automatically on startup when the prod profile is active.
+
+### Activating the prod profile
+
+```bash
+java -jar ledgr-backend.jar --spring.profiles.active=prod
+# or via env var:
+SPRING_PROFILES_ACTIVE=prod java -jar ledgr-backend.jar
+```
+
+On Railway, set `SPRING_PROFILES_ACTIVE=prod` in the service's environment variables.
+
+### Required environment variables
+
+| Variable | Description |
+|----------|-------------|
+| `PGHOST` | Postgres host (set automatically by the Railway Postgres plugin) |
+| `PGPORT` | Postgres port (set automatically by the Railway Postgres plugin) |
+| `PGDATABASE` | Database name (set automatically by the Railway Postgres plugin) |
+| `PGUSER` | Database user (set automatically by the Railway Postgres plugin) |
+| `PGPASSWORD` | Database password (set automatically by the Railway Postgres plugin) |
+| `LEDGR_JWT_SECRET` | Base64-encoded HMAC secret, at least 256 bits |
+| `CORS_ALLOWED_ORIGINS` | Frontend origin, e.g. `https://your-app.up.railway.app` |
+
+### Schema changes
+
+Add a new versioned file (e.g. `V2__add_column.sql`) to `db/migration/`. Flyway applies pending migrations in order on the next startup. Never edit a migration that has already been applied — add a new one instead.

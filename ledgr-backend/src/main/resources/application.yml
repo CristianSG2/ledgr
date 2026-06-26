@@ -8,11 +8,16 @@ spring:
     driver-class-name: org.postgresql.Driver
   jpa:
     hibernate:
+      # TODO: switch to "validate" once the team is comfortable running Flyway locally.
+      # For now, Hibernate keeps the dev DB in sync automatically so local setup stays frictionless.
       ddl-auto: update
     open-in-view: false
     properties:
       hibernate:
         format_sql: true
+  flyway:
+    # Flyway runs only in the "prod" profile. Dev uses ddl-auto:update for frictionless local setup.
+    enabled: false
 
 server:
   port: 8080
