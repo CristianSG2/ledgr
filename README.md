@@ -137,3 +137,11 @@ On Railway, set `SPRING_PROFILES_ACTIVE=prod` in the service's environment varia
 ### Schema changes
 
 Add a new versioned file (e.g. `V2__add_column.sql`) to `db/migration/`. Flyway applies pending migrations in order on the next startup. Never edit a migration that has already been applied — add a new one instead.
+
+### Frontend environment variable
+
+| Variable | Required in prod | Description |
+|----------|-----------------|-------------|
+| `VITE_API_URL` | Yes | Full URL of the backend API **including the `/api` suffix**, e.g. `https://backend.up.railway.app/api`. Must be set at **build time** (Vite embeds it into the bundle). Without it the frontend falls back to `/api` (relative), which works via the Vite dev-server proxy locally but will 404 in production where the frontend and backend are separate services. |
+
+Set this as a build variable in the Railway frontend service (not a runtime variable — Vite bakes it in at `npm run build` time).
