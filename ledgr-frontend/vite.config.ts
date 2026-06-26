@@ -11,6 +11,13 @@ export default defineConfig({
       '/api': 'http://localhost:8080',
     },
   },
+  preview: {
+    host: '0.0.0.0',
+    allowedHosts: [
+      'incredible-harmony-production-ded6.up.railway.app',
+      'ledgr.cristiansg.dev',
+    ],
+  },
   test: {
     environment: 'jsdom',
     globals: true,
