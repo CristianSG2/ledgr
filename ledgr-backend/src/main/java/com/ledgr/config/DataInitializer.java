@@ -14,7 +14,8 @@ import java.util.Map;
 
 /**
  * Seeds the system categories (userId = null) on first run.
- * On subsequent runs, migrates any emoji icon values to string identifiers.
+ * On subsequent runs, migrates any emoji icon values to string identifiers
+ * and aligns colors with the distinct chart palette.
  */
 @Component
 @Order(1)
@@ -40,6 +41,25 @@ public class DataInitializer implements CommandLineRunner {
             Map.entry("Otros ingresos", "plus-circle")
     );
 
+    /** Palette chosen so system categories stay distinguishable in donut/pie charts. */
+    private static final Map<String, String> NAME_TO_COLOR = Map.ofEntries(
+            Map.entry("Alimentación", "#4ade80"),
+            Map.entry("Transporte", "#60a5fa"),
+            Map.entry("Vivienda", "#f97316"),
+            Map.entry("Salud", "#f43f5e"),
+            Map.entry("Ocio", "#a78bfa"),
+            Map.entry("Ropa", "#fb7185"),
+            Map.entry("Educación", "#34d399"),
+            Map.entry("Suscripciones", "#818cf8"),
+            Map.entry("Restaurantes", "#fbbf24"),
+            Map.entry("Otros", "#94a3b8"),
+            Map.entry("Sueldo", "#22d3ee"),
+            Map.entry("Freelance", "#86efac"),
+            Map.entry("Negocio", "#fdba74"),
+            Map.entry("Inversiones", "#6ee7b7"),
+            Map.entry("Otros ingresos", "#c4b5fd")
+    );
+
     private final CategoryRepository categoryRepository;
 
     public DataInitializer(CategoryRepository categoryRepository) {
@@ -54,25 +74,26 @@ public class DataInitializer implements CommandLineRunner {
             return;
         }
         migrateEmojiIcons(existing);
+        migrateColors(existing);
     }
 
     private void seedFresh() {
         List<Category> systemCategories = List.of(
-                new Category("Alimentación", "shopping-cart", "#34d399", TransactionType.EXPENSE, null),
-                new Category("Transporte", "car", "#60a5fa", TransactionType.EXPENSE, null),
-                new Category("Vivienda", "home", "#f59e0b", TransactionType.EXPENSE, null),
-                new Category("Salud", "heart", "#f87171", TransactionType.EXPENSE, null),
-                new Category("Ocio", "gamepad", "#a78bfa", TransactionType.EXPENSE, null),
-                new Category("Ropa", "shirt", "#f472b6", TransactionType.EXPENSE, null),
-                new Category("Educación", "book", "#38bdf8", TransactionType.EXPENSE, null),
-                new Category("Suscripciones", "tv", "#fb923c", TransactionType.EXPENSE, null),
-                new Category("Restaurantes", "utensils", "#fbbf24", TransactionType.EXPENSE, null),
-                new Category("Otros", "circle", "#94a3b8", TransactionType.EXPENSE, null),
-                new Category("Sueldo", "wallet", "#6ee7b7", TransactionType.INCOME, null),
-                new Category("Freelance", "briefcase", "#5eead4", TransactionType.INCOME, null),
-                new Category("Negocio", "building", "#86efac", TransactionType.INCOME, null),
-                new Category("Inversiones", "trending-up", "#4ade80", TransactionType.INCOME, null),
-                new Category("Otros ingresos", "plus-circle", "#a3e635", TransactionType.INCOME, null));
+                new Category("Alimentación", "shopping-cart", NAME_TO_COLOR.get("Alimentación"), TransactionType.EXPENSE, null),
+                new Category("Transporte", "car", NAME_TO_COLOR.get("Transporte"), TransactionType.EXPENSE, null),
+                new Category("Vivienda", "home", NAME_TO_COLOR.get("Vivienda"), TransactionType.EXPENSE, null),
+                new Category("Salud", "heart", NAME_TO_COLOR.get("Salud"), TransactionType.EXPENSE, null),
+                new Category("Ocio", "gamepad", NAME_TO_COLOR.get("Ocio"), TransactionType.EXPENSE, null),
+                new Category("Ropa", "shirt", NAME_TO_COLOR.get("Ropa"), TransactionType.EXPENSE, null),
+                new Category("Educación", "book", NAME_TO_COLOR.get("Educación"), TransactionType.EXPENSE, null),
+                new Category("Suscripciones", "tv", NAME_TO_COLOR.get("Suscripciones"), TransactionType.EXPENSE, null),
+                new Category("Restaurantes", "utensils", NAME_TO_COLOR.get("Restaurantes"), TransactionType.EXPENSE, null),
+                new Category("Otros", "circle", NAME_TO_COLOR.get("Otros"), TransactionType.EXPENSE, null),
+                new Category("Sueldo", "wallet", NAME_TO_COLOR.get("Sueldo"), TransactionType.INCOME, null),
+                new Category("Freelance", "briefcase", NAME_TO_COLOR.get("Freelance"), TransactionType.INCOME, null),
+                new Category("Negocio", "building", NAME_TO_COLOR.get("Negocio"), TransactionType.INCOME, null),
+                new Category("Inversiones", "trending-up", NAME_TO_COLOR.get("Inversiones"), TransactionType.INCOME, null),
+                new Category("Otros ingresos", "plus-circle", NAME_TO_COLOR.get("Otros ingresos"), TransactionType.INCOME, null));
         categoryRepository.saveAll(systemCategories);
         log.info("Seeded {} system categories", systemCategories.size());
     }
@@ -91,6 +112,21 @@ public class DataInitializer implements CommandLineRunner {
         if (count > 0) {
             categoryRepository.saveAll(systemCategories);
             log.info("Migrated {} system category icons from emoji to identifiers", count);
+        }
+    }
+
+    private void migrateColors(List<Category> systemCategories) {
+        int count = 0;
+        for (Category cat : systemCategories) {
+            String target = NAME_TO_COLOR.get(cat.getName());
+            if (target != null && !target.equalsIgnoreCase(cat.getColor())) {
+                cat.setColor(target);
+                count++;
+            }
+        }
+        if (count > 0) {
+            categoryRepository.saveAll(systemCategories);
+            log.info("Migrated {} system category colors to the distinct chart palette", count);
         }
     }
 
