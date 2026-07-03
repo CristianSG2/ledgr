@@ -1,50 +1,78 @@
+<div align="center">
+
+<img src="ledgr-frontend/public/favicon.svg" width="80" alt="Ledgr logo" />
+
 # Ledgr
 
-Personal finance tracker built with React, TypeScript, and Spring Boot. Track income and expenses, set monthly budgets, and visualize your spending habits.
+**Personal finance tracker — take control of your money**
 
-## Features
+[![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3-6DB33F?logo=springboot&logoColor=white)](https://spring.io/projects/spring-boot)
+[![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)](https://openjdk.org)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)](https://www.postgresql.org)
+[![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-- 🔐 JWT authentication (register / login)
-- 💸 Income & expense tracking with category, month and type filters
-- 🏷️ System categories (seeded) + user-defined custom categories
-- 🎯 Monthly budgets per category with progress bars and 80% / 100% alerts
-- 🔁 Recurring transactions, auto-generated each month (lazily, no cron)
-- 📊 Dashboard: monthly totals, spending by category, 6-month evolution, recent activity
-- 📈 Statistics page with monthly and annual charts (Recharts)
-- 🌙 Dark mode by default with light mode toggle (persisted in localStorage)
+[**🌐 Live demo**](https://ledgr.cristiansg.dev) · [**GitHub repo**](https://github.com/CristianSG2/ledgr)
 
-## Tech stack
+</div>
 
-| Layer    | Stack |
-|----------|-------|
-| Backend  | Java 21 · Spring Boot 3 · Spring Security (JWT) · Spring Data JPA · PostgreSQL · Maven |
-| Frontend | React 18 · TypeScript · Vite · React Router v6 · Axios · Recharts |
-| Tests    | JUnit 5 · Mockito · MockMvc · H2 (backend) — Vitest · Testing Library (frontend) |
-| Infra    | Docker Compose (PostgreSQL 16) |
+![Dashboard](docs/screenshots/Dashboard.png)
 
-## Project structure
+## ✨ Features
 
-```
-ledgr/
-├── docker-compose.yml      # PostgreSQL 16
-├── ledgr-backend/          # Spring Boot API (port 8080)
-│   └── src/main/java/com/ledgr/
-│       ├── auth/           # JWT login/register, security filter
-│       ├── user/
-│       ├── category/       # system + custom categories
-│       ├── transaction/
-│       ├── budget/
-│       ├── recurringtransaction/
-│       ├── dashboard/
-│       └── config/         # security, seeding, error handling
-└── ledgr-frontend/         # React SPA (port 5173)
-    ├── src/{api,components,pages,hooks,types,context}
-    └── tests/
-```
+- 🔐 JWT authentication (register and login)
+- 💸 Income and expense tracking with category, date and filters
+- 🎯 Monthly budgets per category with progress bars and alerts (yellow at 80%, red at 100%)
+- 🔁 Recurring transactions — auto-generated each month (salary, rent, subscriptions...)
+- 📊 Dashboard with monthly summary, spending by category and recent activity
+- 📈 Statistics with 6-month evolution chart and annual breakdown
+- 🌙 Dark mode by default with light mode toggle
+- 📱 Responsive — works on mobile and tablet
 
-## Running locally
+## 📸 Screenshots
 
-Prerequisites: **Java 21**, **Node 18+**, **Docker**. Maven is not required (the wrapper downloads it).
+<table>
+  <tr>
+    <td align="center"><b>Transacciones</b></td>
+    <td align="center"><b>Presupuestos</b></td>
+    <td align="center"><b>Estadísticas</b></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/Transacciones.png" alt="Transactions page" /></td>
+    <td><img src="docs/screenshots/Presupuestos.png" alt="Budgets page" /></td>
+    <td><img src="docs/screenshots/Estadisticas.png" alt="Statistics page" /></td>
+  </tr>
+</table>
+
+## 🛠️ Tech stack
+
+### Frontend
+
+| Technology | Purpose |
+|------------|---------|
+| React 18 + TypeScript | UI |
+| Vite | Build tool and dev server |
+| React Router v6 | Routing |
+| Axios | HTTP client |
+| Recharts | Charts |
+| Vitest + Testing Library | Tests |
+
+### Backend
+
+| Technology | Purpose |
+|------------|---------|
+| Java 21 + Spring Boot 3 | REST API |
+| Spring Security (JWT) | Authentication |
+| Spring Data JPA | Persistence |
+| PostgreSQL 16 | Database |
+| Flyway | Schema migrations (prod) |
+| JUnit 5 + Mockito + MockMvc + H2 | Tests |
+
+## 🚀 Getting started
+
+Prerequisites: **Java 21**, **Node 18+** and **Docker**. Maven is not required — the wrapper downloads it.
 
 ### 1. Database
 
@@ -71,77 +99,38 @@ npm install
 npm run dev
 ```
 
-App available at `http://localhost:5173` (dev server proxies `/api` to the backend, so no CORS setup is needed).
+App available at `http://localhost:5173` — the dev server proxies `/api` to the backend, so no CORS setup is needed.
 
-## Running tests
+## 🧪 Running tests
 
 ```bash
-# Backend: unit + integration tests (run on in-memory H2, PostgreSQL not needed)
+# Backend: unit + integration tests (in-memory H2, PostgreSQL not needed)
 cd ledgr-backend && ./mvnw test
 
 # Frontend: Vitest + Testing Library
 cd ledgr-frontend && npm test
 ```
 
-## API overview
+## 📁 Project structure
 
-All endpoints except `POST /api/auth/register` and `POST /api/auth/login` require a `Bearer` token. The user is always resolved from the JWT, never from the request body.
-
-| Resource | Endpoints |
-|----------|-----------|
-| Auth | `POST /api/auth/register`, `POST /api/auth/login`, `POST /api/auth/logout`, `GET /api/auth/me` |
-| Categories | `GET/POST /api/categories`, `PUT/DELETE /api/categories/{id}` |
-| Transactions | `GET /api/transactions?month=&year=&categoryId=&type=`, `POST`, `PUT/DELETE /{id}` |
-| Budgets | `GET /api/budgets?month=&year=` (includes `currentSpend`), `POST`, `PUT/DELETE /{id}` |
-| Recurring | `GET/POST /api/recurring`, `PUT/DELETE /api/recurring/{id}` |
-| Dashboard | `GET /api/dashboard?month=&year=` — totals, spending by category, recent transactions, 6-month evolution, budget alerts |
-
-### Recurring transactions
-
-Active recurring transactions are materialized as regular transactions for the current month the first time the user hits `GET /api/transactions` or `GET /api/dashboard` that month (tracked per user/month, so it happens at most once). Day 29–31 templates are clamped to the last day of shorter months.
-
-## Configuration
-
-| Variable | Default | Description |
-|----------|---------|-------------|
-| `LEDGR_JWT_SECRET` | dev-only key | Base64-encoded HMAC secret (≥ 256 bits). Override in production. |
-
-Database connection defaults live in `ledgr-backend/src/main/resources/application.yml` and match `docker-compose.yml`.
-
-## Production configuration
-
-Schema migrations are managed by **Flyway**. Migration scripts live in `ledgr-backend/src/main/resources/db/migration/` and are applied automatically on startup when the prod profile is active.
-
-### Activating the prod profile
-
-```bash
-java -jar ledgr-backend.jar --spring.profiles.active=prod
-# or via env var:
-SPRING_PROFILES_ACTIVE=prod java -jar ledgr-backend.jar
+```
+ledgr/
+├── docker-compose.yml      # PostgreSQL 16
+├── ledgr-backend/          # Spring Boot API (port 8080)
+│   └── src/main/java/com/ledgr/
+│       ├── auth/           # JWT login/register, security filter
+│       ├── user/
+│       ├── category/       # system + custom categories
+│       ├── transaction/
+│       ├── budget/
+│       ├── recurringtransaction/
+│       ├── dashboard/
+│       └── config/         # security, seeding, error handling
+└── ledgr-frontend/         # React SPA (port 5173)
+    ├── src/{api,components,pages,hooks,types,context}
+    └── tests/
 ```
 
-On Railway, set `SPRING_PROFILES_ACTIVE=prod` in the service's environment variables.
+## 📄 License
 
-### Required environment variables
-
-| Variable | Description |
-|----------|-------------|
-| `PGHOST` | Postgres host (set automatically by the Railway Postgres plugin) |
-| `PGPORT` | Postgres port (set automatically by the Railway Postgres plugin) |
-| `PGDATABASE` | Database name (set automatically by the Railway Postgres plugin) |
-| `PGUSER` | Database user (set automatically by the Railway Postgres plugin) |
-| `PGPASSWORD` | Database password (set automatically by the Railway Postgres plugin) |
-| `LEDGR_JWT_SECRET` | Base64-encoded HMAC secret, at least 256 bits |
-| `CORS_ALLOWED_ORIGINS` | Frontend origin, e.g. `https://your-app.up.railway.app` |
-
-### Schema changes
-
-Add a new versioned file (e.g. `V2__add_column.sql`) to `db/migration/`. Flyway applies pending migrations in order on the next startup. Never edit a migration that has already been applied — add a new one instead.
-
-### Frontend environment variable
-
-| Variable | Required in prod | Description |
-|----------|-----------------|-------------|
-| `VITE_API_URL` | Yes | Full URL of the backend API **including the `/api` suffix**, e.g. `https://backend.up.railway.app/api`. Must be set at **build time** (Vite embeds it into the bundle). Without it the frontend falls back to `/api` (relative), which works via the Vite dev-server proxy locally but will 404 in production where the frontend and backend are separate services. |
-
-Set this as a build variable in the Railway frontend service (not a runtime variable — Vite bakes it in at `npm run build` time).
+This project is licensed under the [MIT License](LICENSE).
