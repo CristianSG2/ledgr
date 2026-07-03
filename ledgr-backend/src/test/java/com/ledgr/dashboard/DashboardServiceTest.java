@@ -129,7 +129,6 @@ class DashboardServiceTest {
                             .filter(t -> !t.getDate().isBefore(start) && !t.getDate().isAfter(end))
                             .toList();
                 });
-        when(transactionRepository.findTop5ByUserIdOrderByDateDescIdDesc(USER_ID)).thenReturn(List.of());
         when(budgetRepository.findByUserIdAndMonthAndYearOrderById(anyLong(), eq(6), eq(2026)))
                 .thenReturn(List.of());
         when(categoryRepository.findAllVisibleToUser(USER_ID)).thenReturn(List.of(food, transport, salary));
@@ -149,6 +148,25 @@ class DashboardServiceTest {
     }
 
     @Test
+    void recentTransactionsComeFromTheSelectedMonthCappedAtFive() {
+        List<Transaction> juneTransactions = List.of(
+                tx(food, "10.00", TransactionType.EXPENSE, LocalDate.of(2026, 6, 7)),
+                tx(food, "20.00", TransactionType.EXPENSE, LocalDate.of(2026, 6, 6)),
+                tx(food, "30.00", TransactionType.EXPENSE, LocalDate.of(2026, 6, 5)),
+                tx(food, "40.00", TransactionType.EXPENSE, LocalDate.of(2026, 6, 4)),
+                tx(food, "50.00", TransactionType.EXPENSE, LocalDate.of(2026, 6, 3)),
+                tx(food, "60.00", TransactionType.EXPENSE, LocalDate.of(2026, 6, 2)),
+                tx(food, "70.00", TransactionType.EXPENSE, LocalDate.of(2026, 6, 1)));
+        stubRepositories(juneTransactions, List.of());
+
+        DashboardResponse response = service.getDashboard(USER_ID, 6, 2026);
+
+        assertThat(response.recentTransactions()).hasSize(5);
+        assertThat(response.recentTransactions().getFirst().date()).isEqualTo(LocalDate.of(2026, 6, 7));
+        assertThat(response.recentTransactions().getLast().date()).isEqualTo(LocalDate.of(2026, 6, 3));
+    }
+
+    @Test
     void defaultsToCurrentMonthWhenNoPeriodGiven() {
         stubRepositories(List.of(), List.of());
 
@@ -162,7 +180,6 @@ class DashboardServiceTest {
         // service filters by YearMonth itself, and all fixture dates are in range.
         when(transactionRepository.findByUserIdAndDateBetweenOrderByDateDescIdDesc(eq(USER_ID), any(), any()))
                 .thenReturn(monthTransactions);
-        when(transactionRepository.findTop5ByUserIdOrderByDateDescIdDesc(USER_ID)).thenReturn(List.of());
         when(budgetRepository.findByUserIdAndMonthAndYearOrderById(eq(USER_ID), eq(6), eq(2026)))
                 .thenReturn(budgets);
         when(categoryRepository.findAllVisibleToUser(USER_ID)).thenReturn(List.of(food, transport, salary));

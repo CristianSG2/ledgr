@@ -74,8 +74,8 @@ public class DashboardService {
 
         List<CategorySpend> spendingByCategory = spendingByCategory(monthTransactions, budgets, categories);
 
-        List<TransactionResponse> recentTransactions = transactionRepository
-                .findTop5ByUserIdOrderByDateDescIdDesc(userId).stream()
+        List<TransactionResponse> recentTransactions = monthTransactions.stream()
+                .limit(5)
                 .map(t -> TransactionResponse.from(t, categories.get(t.getCategoryId())))
                 .toList();
 

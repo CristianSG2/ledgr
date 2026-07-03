@@ -608,6 +608,13 @@ input:focus, select:focus, textarea:focus {
   gap: 0.5rem;
 }
 
+/* Fixed label width so the arrows don't shift as month names change length */
+.month-picker strong {
+  display: inline-block;
+  min-width: 120px;
+  text-align: center;
+}
+
 /* ---------- Hamburger button (hidden on tablet+) ---------- */
 
 .hamburger {

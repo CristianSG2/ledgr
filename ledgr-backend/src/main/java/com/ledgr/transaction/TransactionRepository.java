@@ -9,7 +9,5 @@ public interface TransactionRepository extends JpaRepository<Transaction, Long> 
 
     List<Transaction> findByUserIdAndDateBetweenOrderByDateDescIdDesc(Long userId, LocalDate start, LocalDate end);
 
-    List<Transaction> findTop5ByUserIdOrderByDateDescIdDesc(Long userId);
-
     boolean existsByCategoryId(Long categoryId);
 }
