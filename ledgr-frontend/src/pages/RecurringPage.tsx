@@ -146,7 +146,8 @@ export default function RecurringPage() {
       ) : items.length === 0 ? (
         <p className="empty-state">No tienes movimientos fijos</p>
       ) : (
-        <div className="card" style={{ padding: '0.5rem 0.75rem' }}>
+        <>
+        <div className="card recurring-table-card" style={{ padding: '0.5rem 0.75rem' }}>
           <div className="table-scroll">
           <table className="table">
             <thead>
@@ -205,6 +206,53 @@ export default function RecurringPage() {
           </table>
           </div>
         </div>
+
+        <div className="recurring-cards">
+          {items.map((item) => (
+            <div key={item.id} className="card recurring-card" style={{ opacity: item.active ? 1 : 0.55 }}>
+              <div className="recurring-card-header">
+                <div className="recurring-card-title">
+                  <CategoryIcon icon={item.categoryIcon} size={16} />
+                  <div className="recurring-card-text">
+                    <span className="recurring-card-name">{item.categoryName}</span>
+                    {item.description && (
+                      <span className="recurring-card-desc">{item.description}</span>
+                    )}
+                  </div>
+                </div>
+                <span className={`amount ${item.type === 'INCOME' ? 'income' : 'expense'}`}>
+                  {item.type === 'INCOME' ? '+' : '−'}
+                  {formatMoney(item.amount)}
+                </span>
+              </div>
+              <div className="recurring-card-badges">
+                <span className="badge neutral">Día {item.dayOfMonth}</span>
+                <button
+                  type="button"
+                  className={`badge ${item.active ? 'ok' : 'danger'}`}
+                  style={{ border: 'none', cursor: 'pointer' }}
+                  onClick={() => toggleActive(item)}
+                >
+                  {item.active ? 'Activo' : 'Pausado'}
+                </button>
+              </div>
+              <div className="form-actions" style={{ marginTop: '0.6rem' }}>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => openEdit(item)}>
+                  Editar
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-ghost btn-sm"
+                  onClick={() => handleDelete(item)}
+                  aria-label={`Eliminar ${item.description || item.categoryName}`}
+                >
+                  <IconTrash />
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+        </>
       )}
 
       {showForm && (

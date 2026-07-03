@@ -8,7 +8,7 @@ import {
 } from '../api/transactions';
 import CategoryIcon from '../components/CategoryIcon';
 import ErrorBanner from '../components/ErrorBanner';
-import { IconTrash } from '../components/icons';
+import { IconEdit, IconTrash } from '../components/icons';
 import Modal from '../components/Modal';
 import MonthPicker from '../components/MonthPicker';
 import Spinner from '../components/Spinner';
@@ -152,9 +152,12 @@ export default function TransactionsPage() {
                 <tr key={tx.id}>
                   <td className="muted">{formatDate(tx.date)}</td>
                   <td>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <span className="tx-cat">
                       <CategoryIcon icon={tx.categoryIcon} size={14} />
-                      {tx.categoryName}
+                      <span className="tx-cat-text">
+                        <span className="tx-cat-name">{tx.categoryName}</span>
+                        {tx.description && <span className="tx-cat-desc">{tx.description}</span>}
+                      </span>
                     </span>
                   </td>
                   <td className="col-description">{tx.description || '—'}</td>
@@ -167,13 +170,24 @@ export default function TransactionsPage() {
                   <td style={{ textAlign: 'right', whiteSpace: 'nowrap' }}>
                     <button
                       type="button"
-                      className="btn btn-ghost btn-sm"
+                      className="btn btn-ghost btn-sm hide-sm"
                       onClick={() => {
                         setEditing(tx);
                         setShowForm(true);
                       }}
                     >
                       Editar
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm show-sm"
+                      onClick={() => {
+                        setEditing(tx);
+                        setShowForm(true);
+                      }}
+                      aria-label={`Editar ${tx.description || tx.categoryName}`}
+                    >
+                      <IconEdit />
                     </button>
                     <button
                       type="button"

@@ -239,6 +239,7 @@ a {
 }
 
 .badge.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 15%, transparent); }
+.badge.neutral { color: var(--text-muted); background: color-mix(in srgb, var(--text-muted) 15%, transparent); }
 .badge.warning { color: var(--warning); background: color-mix(in srgb, var(--warning) 15%, transparent); }
 .badge.danger { color: var(--danger); background: color-mix(in srgb, var(--danger) 15%, transparent); }
 
@@ -410,6 +411,80 @@ input:focus, select:focus, textarea:focus {
 .tx-sub {
   color: var(--text-muted);
   font-size: 0.8rem;
+}
+
+/* Category cell: icon + name, with optional description line on mobile */
+
+.tx-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  max-width: 100%;
+}
+
+.tx-cat-text {
+  min-width: 0;
+}
+
+.tx-cat-name {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tx-cat-desc {
+  display: none;
+}
+
+/* ---------- Recurring: mobile card list (hidden on desktop) ---------- */
+
+.recurring-cards {
+  display: none;
+}
+
+.recurring-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.recurring-card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  min-width: 0;
+}
+
+.recurring-card-text {
+  min-width: 0;
+}
+
+.recurring-card-name,
+.recurring-card-desc {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recurring-card-desc {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.recurring-card-header .amount {
+  flex-shrink: 0;
+}
+
+.recurring-card-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
 }
 
 /* ---------- Auth pages ---------- */
@@ -659,6 +734,10 @@ input:focus, select:focus, textarea:focus {
 
 /* ---------- Responsive: small mobile <640px (table column pruning) ---------- */
 
+.show-sm {
+  display: none;
+}
+
 @media (max-width: 640px) {
   .col-description {
     display: none;
@@ -669,5 +748,32 @@ input:focus, select:focus, textarea:focus {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+  }
+
+  .hide-sm {
+    display: none;
+  }
+
+  .show-sm {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Description moves to a second line under the category name */
+  .tx-cat-desc {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+  }
+
+  /* Recurring: swap table for cards */
+  .recurring-table-card {
+    display: none;
+  }
+
+  .recurring-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
   }
 }

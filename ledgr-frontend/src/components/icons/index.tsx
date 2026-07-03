@@ -100,6 +100,14 @@ export function IconTrash({ size = 16, ...props }: IconProps) {
   );
 }
 
+export function IconEdit({ size = 16, ...props }: IconProps) {
+  return (
+    <svg {...base(size)} {...props}>
+      <path d="M17 3a2.828 2.828 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z" />
+    </svg>
+  );
+}
+
 export function IconSun({ size = 20, ...props }: IconProps) {
   return (
     <svg {...base(size)} {...props}>
